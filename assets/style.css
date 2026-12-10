@@ -176,7 +176,7 @@ body { padding-top: 76px; }
     background: rgb(255 255 255 / .97); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(0 0 0 / .05), var(--sombra-alta);
   }
   .logo--full { height: 30px; }
-  .topo__yt { display: none; }
+
 
   .abas {
     position: fixed; z-index: 300; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); translate: -50% 0;
