@@ -585,3 +585,27 @@ a.card:hover .plus { transform: translateX(3px); }
   .topo__acoes .btn span { display: none; }
   .topo__acoes .btn { width: 40px; padding: 0; }
 }
+
+/* ---------- Sombras refinadas: contorno fino + contato + difusa curta ---------- */
+:root {
+  --sombra-alta: 0 0 0 .5px rgb(0 0 0 / .04), 0 1px 2px rgb(0 0 0 / .05), 0 4px 10px -2px rgb(0 0 0 / .06), 0 14px 28px -14px rgb(20 24 60 / .2);
+}
+.abas { box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), inset 0 0 0 1px rgb(0 0 0 / .05), var(--sombra-alta); }
+.abas .liquido__gota { box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(88 101 242 / .14), 0 1px 2px rgb(40 40 120 / .1), 0 4px 10px -4px rgb(40 40 120 / .25); }
+/* botões redondos do topo: sombra curta, sem mancha colorida */
+.topo__acoes .btn { box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 1px 2px rgb(var(--tinta) / .25), 0 3px 8px -3px rgb(var(--tinta) / .4); }
+@media (hover: hover) and (pointer: fine) {
+  .topo__acoes .btn:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 1px 2px rgb(var(--tinta) / .25), 0 8px 16px -8px rgb(var(--tinta) / .55); }
+}
+/* cartões das versões */
+.card { box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 8px 18px -10px rgb(0 0 0 / .18), 0 26px 44px -28px rgb(0 0 0 / .3); }
+/* setas da galeria: brancas, nítidas */
+.rail__btn {
+  background: #fff; color: var(--ink); display: grid; place-items: center; line-height: 1;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06), 0 1px 2px rgb(0 0 0 / .06), 0 4px 10px -4px rgb(0 0 0 / .14);
+}
+.rail__btn:hover { background: #fff; color: #0066cc; }
+.rail__btn:disabled { opacity: .45; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
+/* a galeria rola na horizontal e cortaria a sombra: espaço para ela terminar */
+.rail__track { padding-top: 24px; padding-bottom: 56px; margin-top: -14px; margin-bottom: -26px; }
+.rail__ctrl { position: relative; z-index: 1; }
