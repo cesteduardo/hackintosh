@@ -9,7 +9,7 @@ Site estático, sem dependências nem etapa de build: HTML, CSS e JavaScript pur
 ```
 index.html          página única
 assets/style.css    sistema visual e responsividade
-assets/main.js      menu mobile, abas, galeria, animações e contadores
+assets/main.js      topo, menus suspensos, abas do celular, galeria, animações e contadores
 assets/img/         fotos do hero e das plataformas
 assets/brand/       logos Intel, AMD e Proxmox
 assets/logo-*.png   logo do Universo Hackintosh (claro e escuro, completo e símbolo)
@@ -18,7 +18,7 @@ assets/*.svg        ilustrações e ícones (originais)
 
 ## Seções
 
-1. Cabeçalho com logo e Dynamic Island (navegação flutuante que mostra a seção atual e se expande ao passar o mouse ou tocar)
+1. Topo colado na borda que, ao rolar, se solta em pílula (Dynamic Island), com a gota de vidro que acompanha a seção atual e menus suspensos de **Guias de instalação** e **Serviços**
 2. Faixa de atalhos (Intel, AMD, Virtualizado, Cloud, Downloads, EFI’s BASE, YouTube, Discord)
 3. Hero — “Extremamente seguro, rápido e transparente.”
 4. Plataformas: Intel, AMD, Virtualizado (Proxmox) e Cloud, lado a lado
@@ -27,8 +27,14 @@ assets/*.svg        ilustrações e ícones (originais)
 7. Perguntas frequentes
 8. Últimos posts do blog
 9. YouTube
-10. Comunidade, com o portal atual incorporado em `iframe` e link alternativo
-11. Rodapé
+10. Comunidade no Discord, com os cartões de Serviços e GitHub
+11. Rodapé, com crédito da GR Brands
+
+No celular, a navegação vira uma barra de abas fixa na parte de baixo da tela.
+
+## Botões
+
+Pílulas com degradê, brilho no topo e sombra na cor do próprio botão (azul, Discord e YouTube), além da variante clara com contorno. Com mouse, sobem 1 px e um ponto de luz acompanha o cursor.
 
 ## Rodar localmente
 
@@ -42,7 +48,7 @@ Depois, abra http://localhost:8080.
 
 Por ser estático, funciona em GitHub Pages, Netlify, Vercel ou em qualquer hospedagem comum. Basta enviar os arquivos para a raiz do domínio ou para uma subpasta.
 
-> O `iframe` do portal só aparece se o WordPress permitir incorporação (cabeçalhos `X-Frame-Options` / `Content-Security-Policy: frame-ancestors`). Caso contrário, o botão “Abrir o portal” cobre esse caso.
+No GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / raiz**. O site fica em `https://cesteduardo.github.io/hackintosh/`.
 
 ## Imagens
 
