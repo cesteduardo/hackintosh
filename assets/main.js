@@ -74,5 +74,70 @@
   }, { threshold: 0.6 });
   $$('[data-count]').forEach(el => countIO && countIO.observe(el));
 
+  // ---------- Dynamic Island ----------
+  const island = $('[data-island]');
+  if (island) {
+    const pill = $('.island__pill', island);
+    const panel = $('.island__panel', island);
+    const label = $('[data-island-label]', island);
+    const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let open = false, current = '';
+
+    const size = () => {
+      if (open) {
+        island.style.setProperty('--iw', Math.min(560, innerWidth - 24) + 'px');
+        island.style.setProperty('--ih', 44 + panel.scrollHeight + 'px');
+      } else {
+        island.style.removeProperty('--iw');
+        island.style.removeProperty('--ih');
+      }
+    };
+    const setOpen = v => {
+      if (v === open) return;
+      open = v;
+      island.classList.toggle('is-open', v);
+      pill.setAttribute('aria-expanded', v);
+      pill.setAttribute('aria-label', v ? 'Fechar navegação' : 'Abrir navegação');
+      size();
+    };
+
+    pill.addEventListener('click', () => setOpen(!open));
+    if (canHover) {
+      let t;
+      island.addEventListener('mouseenter', () => { clearTimeout(t); setOpen(true); });
+      island.addEventListener('mouseleave', () => { t = setTimeout(() => setOpen(false), 220); });
+    }
+    $$('a', panel).forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { setOpen(false); pill.focus(); } });
+    document.addEventListener('click', e => { if (open && !island.contains(e.target)) setOpen(false); });
+    addEventListener('resize', size);
+
+    // Aparece depois que o cabeçalho sai da tela
+    const header = $('.gnav');
+    const showIO = new IntersectionObserver(([e]) => {
+      island.classList.toggle('is-visible', !e.isIntersecting);
+      if (e.isIntersecting) setOpen(false);
+    });
+    header && showIO.observe(header);
+
+    // Atualiza o rótulo conforme a seção visível, com um leve "pulo"
+    const setLabel = text => {
+      if (text === current) return;
+      current = text;
+      label.classList.add('is-swap');
+      setTimeout(() => {
+        label.textContent = text;
+        label.classList.remove('is-swap');
+        if (!reduce) {
+          island.classList.remove('is-bump'); void island.offsetWidth; island.classList.add('is-bump');
+        }
+      }, 180);
+    };
+    const secIO = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting && setLabel(e.target.dataset.islandTitle));
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('[data-island-title]').forEach(s => secIO.observe(s));
+  }
+
   // Iframe do portal: se o site bloquear incorporação, o link de fallback já está visível.
 })();
