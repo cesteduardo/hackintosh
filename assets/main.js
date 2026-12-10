@@ -139,5 +139,24 @@
     $$('[data-island-title]').forEach(s => secIO.observe(s));
   }
 
+  // ---------- Liquid Glass: brilho que segue o ponteiro ----------
+  const glass = $$('.gnav, .pcard, .why__item:not(.why__item--dark), .faq__item, .post, .chapters__list a, .browser, .hero__media, .footer');
+  glass.forEach(el => el.classList.add('lg'));
+  if (matchMedia('(hover: hover)').matches && !reduce) {
+    let raf = 0, last;
+    document.addEventListener('pointermove', e => {
+      last = e;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const el = last.target.closest && last.target.closest('.lg');
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${last.clientX - r.left}px`);
+        el.style.setProperty('--my', `${last.clientY - r.top}px`);
+      });
+    }, { passive: true });
+  }
+
   // Iframe do portal: se o site bloquear incorporação, o link de fallback já está visível.
 })();
