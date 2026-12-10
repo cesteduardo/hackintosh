@@ -435,23 +435,23 @@ a.card:hover .plus { transform: translateX(3px); }
    e brilho especular que segue o cursor. Fallback: blur simples.
    ========================================================= */
 :root {
-  --lg-bg: rgba(255, 255, 255, .46);
+  --lg-bg: rgba(255, 255, 255, .55);
   --lg-bg-strong: rgba(255, 255, 255, .62);
   --lg-edge: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35),
              inset 0 0 0 1px rgba(255,255,255,.45), inset 0 0 24px rgba(255,255,255,.18);
-  --lg-drop: 0 12px 36px rgba(40, 45, 120, .10), 0 2px 8px rgba(0, 0, 0, .05);
+  --lg-drop: 0 14px 40px rgba(30, 35, 90, .09), 0 2px 8px rgba(0, 0, 0, .06), 0 0 0 1px rgba(0, 0, 0, .04);
   --lg-blur: blur(18px) saturate(190%) brightness(1.04);
 }
-body { background: #f2f2f7; }
+body { background: #fff; }
 .section--gray, .footer { background: transparent; }
 
 /* Aurora: manchas de cor que dão ao vidro algo para refratar */
-.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(180deg, #f7f7fb 0%, #eef0f8 100%); }
-.aurora i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(70px); opacity: .5; animation: drift 26s ease-in-out infinite alternate; }
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #fff; }
+.aurora i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px); opacity: .16; animation: drift 26s ease-in-out infinite alternate; }
 .aurora i:nth-child(1) { background: #7fb6ff; top: -12vmax; left: -10vmax; }
 .aurora i:nth-child(2) { background: #c9a2ff; top: 18vh; right: -14vmax; animation-duration: 32s; animation-delay: -8s; }
-.aurora i:nth-child(3) { background: #ffb3c7; bottom: -16vmax; left: 18vw; animation-duration: 29s; animation-delay: -4s; opacity: .42; }
-.aurora i:nth-child(4) { background: #9be7ff; bottom: 8vh; right: 22vw; width: 30vmax; height: 30vmax; animation-duration: 35s; opacity: .38; }
+.aurora i:nth-child(3) { background: #ffb3c7; bottom: -16vmax; left: 18vw; animation-duration: 29s; animation-delay: -4s; opacity: .12; }
+.aurora i:nth-child(4) { background: #9be7ff; bottom: 8vh; right: 22vw; width: 30vmax; height: 30vmax; animation-duration: 35s; opacity: .12; }
 @keyframes drift {
   0%   { transform: translate(0, 0) scale(1); }
   50%  { transform: translate(6vw, 4vh) scale(1.12); }
@@ -574,3 +574,16 @@ body { background: #f2f2f7; }
 .credit__by { font-size: 12px; }
 .credit__mark { font-size: 15px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
 .credit__mark b { color: #e30613; font-weight: 900; }
+
+/* Atalhos: todos do mesmo tamanho */
+.chapters { padding-top: 26px; }
+.chapters__list a {
+  width: 116px; height: 112px; padding: 0 6px; justify-content: center; gap: 10px;
+  white-space: nowrap; overflow: visible;
+}
+.chapters__list em {
+  position: absolute; top: -9px; left: 50%; transform: translateX(-50%); margin: 0; z-index: 3;
+  font-size: 10px; font-weight: 600; color: #fff; white-space: nowrap;
+  background: linear-gradient(180deg, #ff8a3d, #f55600); padding: 3px 8px; border-radius: 980px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 4px 10px -2px rgba(245,86,0,.5);
+}
