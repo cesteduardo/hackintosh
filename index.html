@@ -18,58 +18,26 @@
 </head>
 <body>
 
-<!-- Aurora de fundo + filtro de refração do Liquid Glass -->
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false">
-  <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="11" result="noise"/>
-    <feGaussianBlur in="noise" stdDeviation="2.5" result="soft"/>
-    <feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<!-- ============ CABEÇALHO ============ -->
-<header class="gnav">
-  <div class="gnav__inner">
-    <a href="https://universohackintosh.com/portal" class="gnav__logo" aria-label="Universo Hackintosh — início">
-      <img src="assets/logo-dark.png" alt="Universo Hackintosh" width="194" height="39">
+<!-- ============ TOPO: colado na borda; ao rolar, se solta em pílula (Dynamic Island) ============ -->
+<header class="topo">
+  <div class="topo__in">
+    <a class="topo__marca" href="#" aria-label="Universo Hackintosh, início">
+      <img class="logo logo--full" src="assets/logo-dark.png" alt="Universo Hackintosh" width="194" height="39">
+      <img class="logo logo--icone" src="assets/logo-icon-dark.png" alt="" aria-hidden="true" width="44" height="32">
     </a>
-    <button class="gnav__toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="gnav-list"><span></span><span></span></button>
-    <ul class="gnav__list" id="gnav-list">
-      <li><a href="#plataformas">Guias de instalação</a></li>
-      <li><a href="https://universohackintosh.com/portal/downloads-do-macos-big-sur-monterey-ventura-sonoma-sequoia/">Downloads macOS</a></li>
-      <li><a href="https://universohackintosh.com/portal/index.php/blog/">Blog</a></li>
-      <li><a href="https://universohackintosh.com/portal/consultoria-profissional-para-hackintosh/">Serviços &amp; Consultorias</a></li>
-      <li><a href="#faq">Suporte</a></li>
-    </ul>
-    <a href="https://discord.universohackintosh.com.br/" class="btn btn--discord btn--xs"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>Discord</a>
+    <nav class="nav liquido" aria-label="Principal"><span class="liquido__gota" aria-hidden="true"></span><a href="#plataformas" data-secao="plataformas">Plataformas</a><a href="#versoes" data-secao="versoes">macOS</a><a href="#porque" data-secao="porque">Sobre</a><a href="#faq" data-secao="faq">Perguntas</a><a href="#blog" data-secao="blog">Blog</a></nav>
+    <div class="topo__acoes">
+      <a class="btn btn--yt btn--p topo__yt" href="https://www.youtube.com/c/GabrielLuchina/?sub_confirmation=1" aria-label="YouTube"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.8 3z"/></svg><span>YouTube</span></a>
+      <a class="btn btn--discord btn--p" href="https://discord.universohackintosh.com.br/"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg><span>Discord</span></a>
+    </div>
   </div>
 </header>
 
-<!-- ============ DYNAMIC ISLAND ============ -->
-<div class="island" data-island>
-  <button class="island__pill" type="button" aria-expanded="false" aria-controls="island-panel" aria-label="Abrir navegação">
-    <img class="island__logo" src="assets/logo-icon-light.png" alt="" width="28" height="20">
-    <span class="island__label" data-island-label>Hackintosh</span>
-    <span class="island__live" aria-hidden="true"><i></i><b>+16K</b></span>
-  </button>
-  <div class="island__panel" id="island-panel">
-    <nav class="island__nav" aria-label="Nesta página">
-      <a href="#plataformas"><span>Plataformas</span><small>Intel, AMD, VM, Cloud</small></a>
-      <a href="#versoes"><span>Versões do macOS</span><small>Big Sur → Tahoe</small></a>
-      <a href="#porque"><span>Por que o Universo</span><small>Números e valores</small></a>
-      <a href="#faq"><span>Perguntas</span><small>Segurança e compatibilidade</small></a>
-      <a href="#blog"><span>Blog</span><small>Últimos posts</small></a>
-      <a href="#youtube"><span>YouTube</span><small>+35K inscritos</small></a>
-    </nav>
-    <div class="island__ctas">
-      <a href="https://www.youtube.com/c/GabrielLuchina/?sub_confirmation=1" class="btn btn--yt btn--sm"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.8 3z"/></svg>YouTube</a>
-      <a href="https://discord.universohackintosh.com.br/" class="btn btn--discord btn--sm"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>Discord</a>
-    </div>
-  </div>
-</div>
+<!-- ============ ABAS DO CELULAR ============ -->
+<nav class="abas liquido" aria-label="Atalhos"><span class="liquido__gota" aria-hidden="true"></span><a class="abas__item" href="#" data-secao="topo" data-fx="brilho"><span class="abas__ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="abas__txt">Início</span></a><a class="abas__item" href="#plataformas" data-secao="plataformas" data-fx="procura"><span class="abas__ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><span class="abas__txt">Guias</span></a><a class="abas__item" href="#versoes" data-secao="versoes" data-fx="cai"><span class="abas__ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="abas__txt">macOS</span></a><a class="abas__item" href="#faq" data-secao="faq" data-fx="aceno"><span class="abas__ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="abas__txt">Ajuda</span></a><a class="abas__item" href="#blog" data-secao="blog" data-fx="folha"><span class="abas__ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></svg></span><span class="abas__txt">Blog</span></a></nav>
 
 <main id="conteudo">
 
@@ -88,7 +56,7 @@
 </section>
 
 <!-- ============ HERO ============ -->
-<section class="hero" data-island-title="Hackintosh">
+<section class="hero" id="topo">
   <p class="hero__eyebrow-line reveal"><span></span>Extremamente seguro, rápido e transparente</p>
   <h1 class="hero__title reveal">Hackintosh,<br><span class="grad">macOS &amp; OpenCore.</span></h1>
   <p class="hero__lead reveal">Nos tornamos a maior referência brasileira em Hackintosh Vanilla, com softwares e didáticas simples e eficientes que levam a sua experiência de instalar o macOS em qualquer computador ao próximo nível.</p>
@@ -102,7 +70,7 @@
 </section>
 
 <!-- ============ PLATAFORMAS ============ -->
-<section class="section" id="plataformas" data-island-title="Plataformas">
+<section class="section" id="plataformas">
   <header class="section__head">
     <h2 class="section__title">Explore as plataformas.</h2>
     <a href="https://universohackintosh.com/portal/quais-melhores-pecas-componentes-setup-compativel-para-hackintosh/" class="link link--arrow">Peças compatíveis com Hackintosh</a>
@@ -149,7 +117,7 @@
 </section>
 
 <!-- ============ VERSÕES DO macOS ============ -->
-<section class="section section--gray" id="versoes" data-island-title="Versões do macOS">
+<section class="section section--gray" id="versoes">
   <header class="section__head">
     <h2 class="section__title">Todas as versões.<br><span class="muted">Direto da fonte.</span></h2>
     <a href="https://universohackintosh.com/portal/downloads-do-macos-big-sur-monterey-ventura-sonoma-sequoia/" class="link link--arrow">Downloads oficiais do macOS</a>
@@ -207,7 +175,7 @@
 </section>
 
 <!-- ============ POR QUE SOMOS OS MELHORES ============ -->
-<section class="section" id="porque" data-island-title="Por que o Universo">
+<section class="section" id="porque">
   <header class="section__head">
     <h2 class="section__title">Por que o Universo.</h2>
   </header>
@@ -241,7 +209,7 @@
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="section section--gray" id="faq" data-island-title="Perguntas">
+<section class="section section--gray" id="faq">
   <header class="section__head">
     <h2 class="section__title">Perguntas frequentes.</h2>
   </header>
@@ -271,7 +239,7 @@
 </section>
 
 <!-- ============ BLOG ============ -->
-<section class="section" id="blog" data-island-title="Blog">
+<section class="section" id="blog">
   <header class="section__head">
     <h2 class="section__title">Quero aprender mais.<br><span class="muted">Últimos posts.</span></h2>
     <a href="https://universohackintosh.com/portal/index.php/blog/" class="link link--arrow">Ver todos no blog</a>
@@ -308,7 +276,7 @@
 </section>
 
 <!-- ============ YOUTUBE ============ -->
-<section class="yt" id="youtube" data-island-title="YouTube">
+<section class="yt" id="youtube">
   <div class="yt__inner reveal">
     <img class="yt__logo" src="assets/logo-icon-light.png" alt="" width="269" height="195" loading="lazy">
     <p class="card__eyebrow">YouTube · +35K inscritos</p>
@@ -321,24 +289,30 @@
   </div>
 </section>
 
-<!-- ============ COMUNIDADE + PORTAL (frame) ============ -->
-<section class="section section--gray" id="comunidade" data-island-title="Comunidade">
-  <header class="section__head">
-    <h2 class="section__title">Universo Hackintosh<br><span class="muted">+ a sua comunidade.</span></h2>
-  </header>
-  <div class="community">
-    <div class="community__copy">
-      <h3>Acesso gratuito à maior plataforma brasileira de colaboração em tempo real para Hackintosh.</h3>
-      <p>Mais de 16 mil membros no Discord tirando dúvidas, compartilhando setups e ajudando quem está começando. E o portal continua reunindo tutoriais, notícias e consultorias.</p>
-      <div class="hero__ctas hero__ctas--left">
-        <a href="https://discord.universohackintosh.com.br/" class="btn btn--discord"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>Acesso ao Discord</a>
-        <a href="https://universohackintosh.com/portal/consultoria-profissional-para-hackintosh/" class="link link--arrow">Serviços Hackintosh</a>
+<!-- ============ COMUNIDADE ============ -->
+<section class="section" id="comunidade">
+  <div class="comm">
+    <div class="comm__main">
+      <span class="comm__logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg></span>
+      <p class="comm__eyebrow">Comunidade no Discord · gratuita</p>
+      <h2 class="comm__title">A maior plataforma brasileira de Hackintosh, em tempo real.</h2>
+      <p class="comm__lead">Tire dúvidas, compartilhe sua EFI e mostre o seu setup para quem entende do assunto.</p>
+      <div class="comm__ctas">
+        <a href="https://discord.universohackintosh.com.br/" class="btn btn--white">Entrar no Discord</a>
+        <span class="comm__count"><i></i><b>+16 mil</b> membros</span>
       </div>
     </div>
-    <div class="browser">
-      <div class="browser__bar"><i></i><i></i><i></i><span>universohackintosh.com/portal</span></div>
-      <iframe src="https://universohackintosh.com/portal/" title="Portal Universo Hackintosh" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      <a class="browser__fallback" href="https://universohackintosh.com/portal/">Abrir o portal ›</a>
+    <div class="comm__side">
+      <a class="comm__card" href="https://universohackintosh.com/portal/consultoria-profissional-para-hackintosh/">
+        <p class="card__eyebrow">Serviços</p>
+        <h3>Consultoria especializada em Hackintosh.</h3>
+        <span class="btn btn--claro btn--sm">Conheça os serviços ›</span>
+      </a>
+      <a class="comm__card" href="https://github.com/luchina-gabriel?tab=repositories&amp;q=BASE&amp;type=&amp;language=&amp;sort=">
+        <p class="card__eyebrow">GitHub</p>
+        <h3>EFI’s BASE, códigos e projetos abertos.</h3>
+        <span class="btn btn--claro btn--sm">Acessar o GitHub ›</span>
+      </a>
     </div>
   </div>
 </section>

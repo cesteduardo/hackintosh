@@ -5,17 +5,6 @@
   // Ano no rodapé
   const y = $('#y'); if (y) y.textContent = new Date().getFullYear();
 
-  // Menu mobile
-  const gnav = $('.gnav'), toggle = $('.gnav__toggle');
-  toggle?.addEventListener('click', () => {
-    const open = gnav.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', open);
-    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-  });
-  $$('.gnav__list a').forEach(a => a.addEventListener('click', () => {
-    gnav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', false);
-  }));
-
   // Abas "No seu PC" / "Virtualizado e Cloud"
   const tabs = $$('.lineup__tab');
   const showTab = id => {
@@ -74,89 +63,116 @@
   }, { threshold: 0.6 });
   $$('[data-count]').forEach(el => countIO && countIO.observe(el));
 
-  // ---------- Dynamic Island ----------
-  const island = $('[data-island]');
-  if (island) {
-    const pill = $('.island__pill', island);
-    const panel = $('.island__panel', island);
-    const label = $('[data-island-label]', island);
-    const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    let open = false, current = '';
+  // ---------- Topo: colado na borda, se solta em pílula ao rolar ----------
+  const doc = document.documentElement;
+  const marcar = () => doc.classList.toggle('solto', scrollY > 24);
+  marcar();
+  addEventListener('scroll', marcar, { passive: true });
 
-    const size = () => {
-      if (open) {
-        island.style.setProperty('--iw', Math.min(560, innerWidth - 24) + 'px');
-        island.style.setProperty('--ih', 44 + panel.scrollHeight + 'px');
-      } else {
-        island.style.removeProperty('--iw');
-        island.style.removeProperty('--ih');
+  // ---------- Vidro líquido: a gota corre com mola e estica conforme a velocidade ----------
+  const barras = [];
+  const liquido = (barra) => {
+    const gota = $('.liquido__gota', barra);
+    const itens = $$('a', barra);
+    if (!gota || !itens.length) return;
+    const ehAbas = barra.classList.contains('abas');
+    let atual = itens.find(a => a.hasAttribute('aria-current')) || null;
+    const est = { x: 0, w: 0, vx: 0, vw: 0, tx: 0, tw: 0, to: 0, quadro: 0, ultimo: 0 };
+    const medir = a => ({ x: a.offsetLeft, w: a.offsetWidth, y: a.offsetTop, h: a.offsetHeight });
+    const pintar = () => {
+      const v = Math.min(Math.abs(est.vx) / 2600, 0.22);
+      barra.style.setProperty('--gota-x', est.x.toFixed(2) + 'px');
+      barra.style.setProperty('--gota-w', Math.max(0, est.w).toFixed(2) + 'px');
+      barra.style.setProperty('--gota-sx', (1 + v).toFixed(4));
+      barra.style.setProperty('--gota-sy', (1 - v * 0.55).toFixed(4));
+      barra.style.setProperty('--gota-o', String(est.to));
+    };
+    const passo = agora => {
+      const dt = Math.min((agora - (est.ultimo || agora)) / 1000, 1 / 30);
+      est.ultimo = agora;
+      // mola subamortecida: chega, passa um tico e assenta, como água
+      const k = 260, c = 24;
+      est.vx += (k * (est.tx - est.x) - c * est.vx) * dt;
+      est.vw += (k * (est.tw - est.w) - c * est.vw) * dt;
+      est.x += est.vx * dt;
+      est.w += est.vw * dt;
+      pintar();
+      const parado = Math.abs(est.tx - est.x) < 0.3 && Math.abs(est.vx) < 4 && Math.abs(est.tw - est.w) < 0.3;
+      if (parado) { est.x = est.tx; est.w = est.tw; est.vx = est.vw = 0; pintar(); est.quadro = 0; est.ultimo = 0; return; }
+      est.quadro = requestAnimationFrame(passo);
+    };
+    const ir = (a, salto) => {
+      if (!a || !a.offsetWidth) { est.to = 0; pintar(); return; }
+      const m = medir(a);
+      barra.style.setProperty('--gota-y', m.y + 'px');
+      barra.style.setProperty('--gota-h', m.h + 'px');
+      est.tx = m.x; est.tw = m.w;
+      if (salto || reduce || !est.to) {
+        est.x = m.x; est.w = m.w; est.vx = est.vw = 0; est.to = 1; pintar(); return;
       }
+      est.to = 1;
+      if (!est.quadro) est.quadro = requestAnimationFrame(passo);
     };
-    const setOpen = v => {
-      if (v === open) return;
-      open = v;
-      island.classList.toggle('is-open', v);
-      pill.setAttribute('aria-expanded', v);
-      pill.setAttribute('aria-label', v ? 'Fechar navegação' : 'Abrir navegação');
-      size();
+    const definir = id => {
+      const novo = itens.find(a => a.dataset.secao === id) || null;
+      if (novo === atual) return;
+      itens.forEach(a => a.toggleAttribute('aria-current', a === novo));
+      atual = novo;
+      if (!barra.matches(':hover')) ir(atual);
     };
+    barra.classList.add('liquido--vivo');
+    ir(atual, true);
+    // a medida muda quando o topo se solta ou a tela gira
+    new ResizeObserver(() => ir(atual, true)).observe(barra);
 
-    pill.addEventListener('click', () => setOpen(!open));
-    if (canHover) {
-      let t;
-      island.addEventListener('mouseenter', () => { clearTimeout(t); setOpen(true); });
-      island.addEventListener('mouseleave', () => { t = setTimeout(() => setOpen(false), 220); });
-    }
-    $$('a', panel).forEach(a => a.addEventListener('click', () => setOpen(false)));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { setOpen(false); pill.focus(); } });
-    document.addEventListener('click', e => { if (open && !island.contains(e.target)) setOpen(false); });
-    addEventListener('resize', size);
-
-    // Aparece depois que o cabeçalho sai da tela
-    const header = $('.gnav');
-    const showIO = new IntersectionObserver(([e]) => {
-      island.classList.toggle('is-visible', !e.isIntersecting);
-      if (e.isIntersecting) setOpen(false);
-    });
-    header && showIO.observe(header);
-
-    // Atualiza o rótulo conforme a seção visível, com um leve "pulo"
-    const setLabel = text => {
-      if (text === current) return;
-      current = text;
-      label.classList.add('is-swap');
-      setTimeout(() => {
-        label.textContent = text;
-        label.classList.remove('is-swap');
-        if (!reduce) {
-          island.classList.remove('is-bump'); void island.offsetWidth; island.classList.add('is-bump');
-        }
-      }, 180);
-    };
-    const secIO = new IntersectionObserver(entries => {
-      entries.forEach(e => e.isIntersecting && setLabel(e.target.dataset.islandTitle));
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    $$('[data-island-title]').forEach(s => secIO.observe(s));
-  }
-
-  // ---------- Liquid Glass: brilho que segue o ponteiro ----------
-  const glass = $$('.gnav, .pcard, .why__item:not(.why__item--dark), .faq__item, .post, .chapters__list a, .browser, .hero__media, .footer');
-  glass.forEach(el => el.classList.add('lg'));
-  if (matchMedia('(hover: hover)').matches && !reduce) {
-    let raf = 0, last;
-    document.addEventListener('pointermove', e => {
-      last = e;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const el = last.target.closest && last.target.closest('.lg');
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--mx', `${last.clientX - r.left}px`);
-        el.style.setProperty('--my', `${last.clientY - r.top}px`);
+    if (!ehAbas) {
+      // computador: a gota segue o mouse e volta para a seção atual
+      itens.forEach(a => {
+        a.addEventListener('pointerenter', () => ir(a));
+        a.addEventListener('focus', () => ir(a));
       });
-    }, { passive: true });
-  }
+      const voltar = () => ir(atual);
+      barra.addEventListener('pointerleave', voltar);
+      barra.addEventListener('focusout', ev => { if (!barra.contains(ev.relatedTarget)) voltar(); });
+    } else {
+      // celular: a gota escorre até a aba e o ícone faz o seu gesto
+      itens.forEach(a => a.addEventListener('click', ev => {
+        const fx = a.dataset.fx;
+        if (fx && !reduce) {
+          a.classList.remove('fx-' + fx); void a.offsetWidth; a.classList.add('fx-' + fx);
+          a.addEventListener('animationend', () => a.classList.remove('fx-' + fx), { once: true });
+        }
+        if (a.dataset.secao === 'topo') { ev.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
+        definir(a.dataset.secao);
+      }));
+    }
+    barras.push(definir);
+  };
+  $$('.liquido').forEach(liquido);
+
+  // A gota acompanha a seção que está na tela
+  const secoes = $$('#topo, #plataformas, #versoes, #porque, #faq, #blog');
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) barras.forEach(def => def(e.target.id)); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secoes.forEach(s => spy.observe(s));
 
   // Iframe do portal: se o site bloquear incorporação, o link de fallback já está visível.
 })();
+
+/* ---------- Luz dos botões: segue o cursor ---------- */
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let ultimo = null, quadro = 0;
+  addEventListener('pointermove', (ev) => {
+    ultimo = ev;
+    if (quadro) return;
+    quadro = requestAnimationFrame(() => {
+      quadro = 0;
+      const el = ultimo.target instanceof Element && ultimo.target.closest('.btn');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (ultimo.clientX - r.left).toFixed(1) + 'px');
+      el.style.setProperty('--my', (ultimo.clientY - r.top).toFixed(1) + 'px');
+    });
+  }, { passive: true });
+}
