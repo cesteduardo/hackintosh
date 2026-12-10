@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice">
+<rect width="400" height="190" fill="#e9e9ee"/>
+<g transform="translate(60 30)"><rect width="130" height="130" rx="8" fill="#2a2a2e"/><rect x="30" y="30" width="70" height="70" rx="6" fill="#3a3a40"/><rect x="46" y="46" width="38" height="38" rx="4" fill="#4fb4ff"/>
+<g fill="#c9a227"><rect x="10" y="10" width="6" height="6"/><rect x="114" y="10" width="6" height="6"/><rect x="10" y="114" width="6" height="6"/><rect x="114" y="114" width="6" height="6"/></g></g>
+<g transform="translate(220 45)"><rect width="140" height="40" rx="4" fill="#1d1d1f"/><g fill="#3a3a40"><rect x="10" y="8" width="18" height="24" rx="2"/><rect x="34" y="8" width="18" height="24" rx="2"/><rect x="58" y="8" width="18" height="24" rx="2"/><rect x="82" y="8" width="18" height="24" rx="2"/><rect x="106" y="8" width="18" height="24" rx="2"/></g><rect y="36" width="140" height="4" fill="#c9a227"/></g>
+<g transform="translate(220 100)"><rect width="140" height="50" rx="6" fill="#d9480f"/><circle cx="40" cy="25" r="17" fill="#1d1d1f"/><circle cx="100" cy="25" r="17" fill="#1d1d1f"/><circle cx="40" cy="25" r="5" fill="#555"/><circle cx="100" cy="25" r="5" fill="#555"/></g>
+</svg>
