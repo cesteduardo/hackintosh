@@ -73,12 +73,15 @@
   const barras = [];
   const liquido = (barra) => {
     const gota = $('.liquido__gota', barra);
-    const itens = $$('a', barra);
+    const itens = $$(':scope > a, :scope > .nav__grupo > a', barra);
     if (!gota || !itens.length) return;
     const ehAbas = barra.classList.contains('abas');
     let atual = itens.find(a => a.hasAttribute('aria-current')) || null;
     const est = { x: 0, w: 0, vx: 0, vw: 0, tx: 0, tw: 0, to: 0, quadro: 0, ultimo: 0 };
-    const medir = a => ({ x: a.offsetLeft, w: a.offsetWidth, y: a.offsetTop, h: a.offsetHeight });
+    const medir = a => {
+      const r = a.getBoundingClientRect(), b = barra.getBoundingClientRect();
+      return { x: r.left - b.left - barra.clientLeft, w: r.width, y: r.top - b.top - barra.clientTop, h: r.height };
+    };
     const pintar = () => {
       const v = Math.min(Math.abs(est.vx) / 2600, 0.22);
       barra.style.setProperty('--gota-x', est.x.toFixed(2) + 'px');
@@ -176,3 +179,29 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     });
   }, { passive: true });
 }
+
+/* ---------- Menus suspensos do topo: Guias e Serviços ---------- */
+const fecharMenu = (g) => { g.classList.remove('aberto'); g.querySelector('.nav__gatilho').setAttribute('aria-expanded', 'false'); };
+document.querySelectorAll('.nav__grupo').forEach((g) => {
+  const gat = g.querySelector('.nav__gatilho');
+  const menu = g.querySelector('.nav__menu');
+  let timer = 0;
+  const abrir = () => {
+    clearTimeout(timer);
+    document.querySelectorAll('.nav__grupo.aberto').forEach(o => { if (o !== g) fecharMenu(o); });
+    g.classList.add('aberto'); gat.setAttribute('aria-expanded', 'true');
+  };
+  g.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') abrir(); });
+  g.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') timer = setTimeout(() => fecharMenu(g), 160); });
+  // toque ou teclado: o primeiro toque abre, o segundo segue o link
+  gat.addEventListener('click', (e) => { if (!g.classList.contains('aberto')) { e.preventDefault(); abrir(); } });
+  gat.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); abrir(); menu.querySelector('a').focus(); }
+  });
+  g.addEventListener('keydown', (e) => { if (e.key === 'Escape') { fecharMenu(g); gat.focus(); } });
+  g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget)) fecharMenu(g); });
+  menu.addEventListener('click', () => fecharMenu(g));
+});
+document.addEventListener('pointerdown', (e) => {
+  document.querySelectorAll('.nav__grupo.aberto').forEach(g => { if (!g.contains(e.target)) fecharMenu(g); });
+});
