@@ -173,7 +173,7 @@ body { padding-top: 76px; }
   .solto .topo { padding: calc(env(safe-area-inset-top) + 10px) 12px 0; }
   .solto .topo__in {
     height: 56px; padding: 0 8px 0 18px; border-radius: 999px;
-    background: rgb(255 255 255 / .9); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(0 0 0 / .05), var(--sombra-alta);
+    background: rgb(255 255 255 / .97); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(0 0 0 / .05), var(--sombra-alta);
   }
   .logo--full { height: 30px; }
   .topo__yt { display: none; }
@@ -563,3 +563,7 @@ a.card:hover .plus { transform: translateX(3px); }
   .hero { padding-top: 48px; }
   .hero__eyebrow-line { max-width: 30ch; margin-inline: auto; line-height: 1.6; }
 }
+
+/* O nome do logo continua visível com o topo solto */
+.solto .logo--full { opacity: 1; transform: none; }
+.solto .logo--icone { opacity: 0; }

@@ -71,6 +71,13 @@
 
   // ---------- Vidro líquido: a gota corre com mola e estica conforme a velocidade ----------
   const barras = [];
+  // enquanto a página rola até a aba tocada, a gota não segue as seções do caminho
+  let travado = false, soltar = 0;
+  const travar = () => {
+    travado = true; clearTimeout(soltar);
+    soltar = setTimeout(() => { travado = false; }, 900);
+  };
+  addEventListener('scroll', () => { if (travado) { clearTimeout(soltar); soltar = setTimeout(() => { travado = false; }, 160); } }, { passive: true });
   const liquido = (barra) => {
     const gota = $('.liquido__gota', barra);
     const itens = $$(':scope > a, :scope > .nav__grupo > a', barra);
@@ -118,6 +125,7 @@
     };
     const definir = id => {
       const novo = itens.find(a => a.dataset.secao === id) || null;
+      if (ehAbas && !novo) return; // seção sem aba: a gota fica onde está
       if (novo === atual) return;
       itens.forEach(a => a.toggleAttribute('aria-current', a === novo));
       atual = novo;
@@ -147,6 +155,7 @@
         }
         if (a.dataset.secao === 'topo') { ev.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
         definir(a.dataset.secao);
+        travar();
       }));
     }
     barras.push(definir);
@@ -156,6 +165,7 @@
   // A gota acompanha a seção que está na tela
   const secoes = $$('#topo, #plataformas, #versoes, #porque, #faq, #blog');
   const spy = new IntersectionObserver(entries => {
+    if (travado) return;
     entries.forEach(e => { if (e.isIntersecting) barras.forEach(def => def(e.target.id)); });
   }, { rootMargin: '-45% 0px -50% 0px' });
   secoes.forEach(s => spy.observe(s));
