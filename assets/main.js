@@ -121,7 +121,7 @@
       if (novo === atual) return;
       itens.forEach(a => a.toggleAttribute('aria-current', a === novo));
       atual = novo;
-      if (!barra.matches(':hover')) ir(atual);
+      if (ehAbas || !barra.matches(':hover')) ir(atual);
     };
     barra.classList.add('liquido--vivo');
     ir(atual, true);

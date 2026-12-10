@@ -40,6 +40,7 @@ img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4, p { margin: 0; }
 button { font: inherit; cursor: pointer; }
+* { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 
 /* ---------- Botões: pílula com brilho no topo e sombra da própria cor ---------- */
@@ -168,9 +169,12 @@ body { padding-top: 76px; }
     max-width: none; height: 64px; padding: 0 var(--pad); border-radius: 0; gap: 12px;
     background: rgb(255 255 255 / .86); box-shadow: inset 0 -1px 0 rgb(0 0 0 / .07);
   }
-  .solto .topo__in { box-shadow: inset 0 -1px 0 rgb(0 0 0 / .07), 0 10px 26px -16px rgb(20 24 60 / .35); }
-  .solto .logo--full { opacity: 1; transform: none; }
-  .solto .logo--icone { opacity: 0; }
+  /* ao rolar, também no celular o topo se solta e vira pílula (Dynamic Island) */
+  .solto .topo { padding: calc(env(safe-area-inset-top) + 10px) 12px 0; }
+  .solto .topo__in {
+    height: 56px; padding: 0 8px 0 18px; border-radius: 999px;
+    background: rgb(255 255 255 / .9); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(0 0 0 / .05), var(--sombra-alta);
+  }
   .logo--full { height: 30px; }
   .topo__yt { display: none; }
 
@@ -238,7 +242,6 @@ html { scroll-padding-top: 96px; }
 /* ---------- Hero ---------- */
 .hero { text-align: center; padding: 72px 22px 40px; max-width: var(--wrap); margin: 0 auto; }
 .hero__eyebrow-line { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
-.hero__eyebrow-line span { width: 40px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #5865f2, #ba62fc); }
 .hero__title { font-size: clamp(44px, 7.5vw, 88px); font-weight: 700; line-height: 1.02; letter-spacing: -.025em; margin-top: 18px; }
 .grad {
   background: linear-gradient(90deg, #0090f7 0%, #ba62fc 45%, #f2416b 75%, #f55600 100%);
@@ -549,3 +552,14 @@ a.card:hover .plus { transform: translateX(3px); }
 .card { box-shadow: 0 2px 4px rgb(0 0 0 / .06), 0 12px 24px -8px rgb(0 0 0 / .18), 0 32px 64px -24px rgb(0 0 0 / .28); }
 .card:hover { box-shadow: 0 2px 4px rgb(0 0 0 / .06), 0 16px 32px -8px rgb(0 0 0 / .22), 0 40px 80px -24px rgb(0 0 0 / .32); }
 .rail__btn { box-shadow: var(--sh-1); }
+
+/* ---------- Celular: atalhos em grade alinhada e eyebrow centrado ---------- */
+.hero__eyebrow-line { justify-content: center; text-wrap: balance; }
+@media (max-width: 600px) {
+  .chapters { overflow: visible; padding: 30px 0 0; }
+  .chapters__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 4px; min-width: 0; padding: 0 12px; }
+  .chapters__list a { width: auto; height: auto; padding: 4px 0; font-size: 11px; white-space: normal; }
+  .chapters__list em { top: -16px; font-size: 9px; padding: 1px 7px; }
+  .hero { padding-top: 48px; }
+  .hero__eyebrow-line { max-width: 30ch; margin-inline: auto; line-height: 1.6; }
+}
